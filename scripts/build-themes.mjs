@@ -75,7 +75,14 @@ function validateThemeJson(themeId, themeJson) {
   if (themeJson.css.length >= 100000) {
     throw new Error(`${themeId}: css length ${themeJson.css.length} exceeds 100000`);
   }
-  const forbidden = [/@import/i, /image-set\s*\(/i, /url\s*\(\s*['"]?https?:/i];
+  const forbidden = [
+    /@import/i,
+    /image-set\s*\(/i,
+    /url\s*\(\s*['"]?https?:/i,
+    /filter\s*:\s*blur/i,
+    /backdrop-filter\s*:\s*blur/i,
+    /sidebar-wrapper\]\s*:has\(/i,
+  ];
   for (const rx of forbidden) {
     if (rx.test(themeJson.css)) {
       throw new Error(`${themeId}: forbidden CSS pattern ${rx}`);
@@ -189,8 +196,8 @@ async function buildTheme(theme, runtime, { framesOnly }) {
   const draw = mode === "text" ? runtime.withLook(mod.default(), meta.palette, look) : mod.default();
 
   const {
-    width = 3840,
-    height = 2160,
+    width = 1920,
+    height = 1080,
     bgFill,
     fps,
     frameCount,
@@ -266,7 +273,7 @@ async function buildTheme(theme, runtime, { framesOnly }) {
 
   const outWebpPath = path.join(THEMES_OUT_DIR, `${theme.id}.webp`);
   fs.mkdirSync(THEMES_OUT_DIR, { recursive: true });
-  const targetMaxBytes = 15.5 * 1024 * 1024;
+  const targetMaxBytes = 8 * 1024 * 1024;
   runImg2Webp({
     frameFiles,
     delayMs,
@@ -279,6 +286,7 @@ async function buildTheme(theme, runtime, { framesOnly }) {
   });
 
   const fallbacks = [
+    { mode: "lossless", nearLossless: 60, quality: 75, method: 4 },
     { mode: "lossless", nearLossless: 20, quality: 75, method: 4 },
     { mode: "lossless", nearLossless: 0, quality: 75, method: 4 },
     { mode: "mixed", nearLossless: 0, quality: 70, method: 4 },
@@ -295,7 +303,7 @@ async function buildTheme(theme, runtime, { framesOnly }) {
       continue;
     }
     console.log(
-      `[re-encode] ${theme.id}: ${(size / 1048576).toFixed(2)} MB >= 15.5 MB, retrying mode=${fb.mode} nl=${fb.nearLossless} q=${fb.quality} m=${fb.method}`,
+      `[re-encode] ${theme.id}: ${(size / 1048576).toFixed(2)} MB >= 8 MB, retrying mode=${fb.mode} nl=${fb.nearLossless} q=${fb.quality} m=${fb.method}`,
     );
     runImg2Webp({
       frameFiles,

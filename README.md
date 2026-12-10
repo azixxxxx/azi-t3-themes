@@ -2,48 +2,48 @@
 
 # azi-t3-themes
 
-A collection of 8 animated **4K UHD (`3840x2160`)** dark themes for [T3 Code](https://t3.codes), built from open-source animated ASCII scenes by [ASCII Magic](https://www.ascii-magic.com/ascii) (`ascii-magic-art`), paired with a Fable-inspired OKLCH palette hierarchy, subtle background blur during active conversations, and clean text contrast.
+A collection of 8 animated **Full HD (`1920x1080`)** dark themes for [T3 Code](https://t3.codes), built from open-source animated ASCII scenes by [ASCII Magic](https://www.ascii-magic.com/ascii) (`ascii-magic-art`), paired with a Fable-inspired OKLCH palette hierarchy, zero-blur GPU-friendly CSS compositing, and clean text contrast.
 
-<!-- Hero preview slot: add screenshots/hero.png and remove this comment wrapper -->
-<!-- ![azi-t3-themes Hero Preview](screenshots/hero.png) -->
+![azi-t3-themes Hero Preview](screenshots/switchback-dusk-drive.png)
 
 ## Features
 
-- **Native 4K Animated WebP backgrounds**: rendered offline via `ascii-magic-art`'s canvas runtime at `3840x2160` (`desktop-4k` cover geometry) and encoded as lossless / near-lossless VP8L infinite loops (`Loop Count: 0`), with every asset strictly under T3 Code's 16 MB limit (`3.92 MB` to `14.65 MB`).
+- **Performance-tuned 1080p Animated WebP backgrounds**: rendered offline via `ascii-magic-art`'s canvas runtime at `1920x1080` (`desktop` cover geometry) at calm ambient frame rates (`4-8 fps`) and encoded as lossless / near-lossless VP8L infinite loops (`Loop Count: 0`), keeping every asset compact (`1.32 MB` to `7.35 MB`) and minimizing CPU decode and GPU upload overhead.
+- **Zero-blur GPU-friendly compositing**: disables live `filter: blur()` and per-frame `backdrop-filter: blur()` (`--glass-blur: 0px`) across animating and scrolling layers (`sidebar-inner`, message bubbles, panels, modals, composer, popovers), isolates the background layer with `contain: strict; transform: translateZ(0)`, and avoids root-level `:has()` invalidations on `[data-slot=sidebar-wrapper]`.
 - **Scene-tuned 61-role OKLCH palettes**: each theme adapts neutral dark surface hues and primary/focus accents to match its scene while keeping warm ivory foreground text and semantic warning/error colors consistent.
-- **Fable-inspired UI chrome**: built on T3 Code's native `--glass-opacity`, `--glass-blur`, `--glass-saturation`, and subtle bottom glow `--s` across the sidebar, project groups, composer, send button, switches, message bubbles, popovers, and scrollbars.
-- **Adaptive readability**: empty welcome threads leave the 4K animation un-blurred; active conversations add a subtle `1.5-2.5px` backdrop blur, an edge-fading horizontal scrim across the center reading column (`42-53%` composite darkness), and light dark `text-shadow` on timeline prose (reset inside `.chat-markdown-codeblock` and `[data-user-message-bubble]`); Settings uses a `3.5px` backdrop blur.
-- **Edge-to-edge on Windows, macOS, and Linux**: full-viewport `[data-slot=sidebar-wrapper]::before` (`inset: -8px`) and `::after` veil layers extend cleanly across `--desktop-window-right-resize-inset` (`6px` on Windows Electron) without leaving an un-blurred seam along the right edge or top-right header.
+- **Adaptive readability**: empty welcome threads leave the animated artwork unobscured; active conversations apply a subtle horizontal alpha scrim (`[data-chat-canvas]:has(.messages-timeline-scroll)`) and light `text-shadow` on `.chat-markdown` (reset inside `.chat-markdown-codeblock` and `[data-user-message-bubble]`); Settings uses a clean translucent dark veil (`[data-settings-page-scroll]`).
+- **Clean window-edge alignment on Windows, macOS, and Linux**: `[data-slot=sidebar-wrapper]::before` uses `inset: 0 var(--desktop-window-right-resize-inset, 0px) 0 0` so the background aligns with `#root`'s content boundary on Windows Electron (`6px` right resize inset) with zero compositor cost.
 
 ## Included Themes
 
-| # | Theme ID | Display Name | Source Piece & Look | Canvas / Accent | 4K Loop (`3840x2160`) | WebP Size | Description |
+| # | Theme ID | Display Name | Source Piece & Look | Canvas / Accent | Loop (`1920x1080`) | WebP Size | Description |
 |---|---|---|---|---|---|---|---|
-| 1 | `switchback-dusk-drive` | Switchback Dusk Drive | `switchback-dusk-drive` (`dots`, 192x108) | `#0e0c1a` / `#e68344` | 30.00s @ 10 fps (300 frames) | 9.95 MB | Mountain switchback at dusk with headlights and emerging stars. |
-| 2 | `summit-cloud-sea` | Summit Above Clouds | `summit-cloud-sea` (`dots`, 192x108) | `#121326` / `#e38674` | 24.05s @ 6 fps (142 encoded frames) | 11.48 MB | Snow-capped peak above drifting sunrise clouds with roped climbers. |
-| 3 | `train-at-dusk` | Train at Dusk | `train-at-dusk` (`dots`, 104x36) | `#0f0d1b` / `#e0a846` | 23.38s @ 8 fps (187 frames) | 11.07 MB | Lit passenger train crossing a stone viaduct over a twilight river valley. |
-| 4 | `meteor-shower` | Meteor Shower Lake | `meteor-shower` (`dots`, 104x36) | `#060818` / `#6c96f0` | 8.04s @ 15 fps (120 frames) | 3.92 MB | Meteors streaking across a Milky Way sky reflected in a mountain lake. |
-| 5 | `earth-rotating` | Rotating Earth | `earth-rotating` (`dots`, 96x40) | `#050915` / `#4c9af0` | 17.93s @ 6 fps (108 frames) | 11.79 MB | Tilted Earth turning from sunlit continents into city-lit night. |
-| 6 | `ring-shadow-closeup` | Saturn Ring Shadow | `ring-shadow-closeup` (`dots`, 104x38) | `#09080e` / `#cfa968` | 16.00s @ 8 fps (128 frames) | 10.57 MB | Saturn's shadow gliding across golden rings and clouds. |
-| 7 | `black-hole` | Black Hole | `black-hole` (`original`, 100x38) | `#06050c` / `#eb7e20` | 7.04s @ 15 fps (105 frames) | 11.80 MB | Relativistic accretion disk swirling with a gravity-lensed halo. |
-| 8 | `comet` | Comet Crossing | `comet` (`original`, 100x36) | `#060a1b` / `#58b0f0` | 15.94s @ 12 fps (192 frames) | 14.65 MB | Bright comet crossing a starry sky above pine silhouettes. |
+| 1 | `switchback-dusk-drive` | Switchback Dusk Drive | `switchback-dusk-drive` (`dots`, 192x108) | `#0e0c1a` / `#e68344` | 30.00s @ 5 fps (150 frames) | 3.25 MB | Mountain switchback at dusk with headlights and emerging stars. |
+| 2 | `summit-cloud-sea` | Summit Above Clouds | `summit-cloud-sea` (`dots`, 192x108) | `#121326` / `#e38674` | 24.00s @ 4 fps (96 frames) | 5.58 MB | Snow-capped peak above drifting sunrise clouds with roped climbers. |
+| 3 | `train-at-dusk` | Train at Dusk | `train-at-dusk` (`dots`, 104x36) | `#0f0d1b` / `#e0a846` | 23.40s @ 5 fps (117 frames) | 4.11 MB | Lit passenger train crossing a stone viaduct over a twilight river valley. |
+| 4 | `meteor-shower` | Meteor Shower Lake | `meteor-shower` (`dots`, 104x36) | `#060818` / `#6c96f0` | 8.00s @ 8 fps (64 frames) | 1.32 MB | Meteors streaking across a Milky Way sky reflected in a mountain lake. |
+| 5 | `earth-rotating` | Rotating Earth | `earth-rotating` (`dots`, 96x40) | `#050915` / `#4c9af0` | 18.00s @ 4 fps (72 frames) | 6.04 MB | Tilted Earth turning from sunlit continents into city-lit night. |
+| 6 | `ring-shadow-closeup` | Saturn Ring Shadow | `ring-shadow-closeup` (`dots`, 104x38) | `#09080e` / `#cfa968` | 16.00s @ 5 fps (80 frames) | 5.05 MB | Saturn's shadow gliding across golden rings and clouds. |
+| 7 | `black-hole` | Black Hole | `black-hole` (`original`, 100x38) | `#06050c` / `#eb7e20` | 7.00s @ 8 fps (56 frames) | 5.44 MB | Relativistic accretion disk swirling with a gravity-lensed halo. |
+| 8 | `comet` | Comet Crossing | `comet` (`original`, 100x36) | `#060a1b` / `#58b0f0` | 16.03s @ 6 fps (96 frames) | 7.35 MB | Bright comet crossing a starry sky above pine silhouettes. |
 
 ## Screenshots
 
-Drop PNG screenshots into the [`screenshots/`](screenshots) directory using the exact filenames below and uncomment the image tags to enable previews:
+| Switchback Dusk Drive (`switchback-dusk-drive`) | Summit Above Clouds (`summit-cloud-sea`) |
+|---|---|
+| ![Switchback Dusk Drive](screenshots/switchback-dusk-drive.png) | ![Summit Above Clouds](screenshots/summit-cloud-sea.png) |
 
-- `screenshots/hero.png` - Hero overview image shown at the top of this README
+| Train at Dusk (`train-at-dusk`) | Meteor Shower Lake (`meteor-shower`) |
+|---|---|
+| ![Train at Dusk](screenshots/train-at-dusk.png) | ![Meteor Shower Lake](screenshots/meteor-shower.png) |
 
-| Theme | Expected File | Preview Slot |
-|---|---|---|
-| **Switchback Dusk Drive** | `screenshots/switchback-dusk-drive.png` | <!-- ![Switchback Dusk Drive](screenshots/switchback-dusk-drive.png) --> *Pending screenshot* |
-| **Summit Above Clouds** | `screenshots/summit-cloud-sea.png` | <!-- ![Summit Above Clouds](screenshots/summit-cloud-sea.png) --> *Pending screenshot* |
-| **Train at Dusk** | `screenshots/train-at-dusk.png` | <!-- ![Train at Dusk](screenshots/train-at-dusk.png) --> *Pending screenshot* |
-| **Meteor Shower Lake** | `screenshots/meteor-shower.png` | <!-- ![Meteor Shower Lake](screenshots/meteor-shower.png) --> *Pending screenshot* |
-| **Rotating Earth** | `screenshots/earth-rotating.png` | <!-- ![Rotating Earth](screenshots/earth-rotating.png) --> *Pending screenshot* |
-| **Saturn Ring Shadow** | `screenshots/ring-shadow-closeup.png` | <!-- ![Saturn Ring Shadow](screenshots/ring-shadow-closeup.png) --> *Pending screenshot* |
-| **Black Hole** | `screenshots/black-hole.png` | <!-- ![Black Hole](screenshots/black-hole.png) --> *Pending screenshot* |
-| **Comet Crossing** | `screenshots/comet.png` | <!-- ![Comet Crossing](screenshots/comet.png) --> *Pending screenshot* |
+| Rotating Earth (`earth-rotating`) | Saturn Ring Shadow (`ring-shadow-closeup`) |
+|---|---|
+| ![Rotating Earth](screenshots/earth-rotating.png) | ![Saturn Ring Shadow](screenshots/ring-shadow-closeup.png) |
+
+| Black Hole (`black-hole`) | Comet Crossing (`comet`) |
+|---|---|
+| ![Black Hole](screenshots/black-hole.png) | ![Comet Crossing](screenshots/comet.png) |
 
 ## Installation
 
@@ -114,11 +114,11 @@ Switch back to the stock `t3-code` theme (**Settings -> Appearance -> Themes -> 
 
 ## How It Works & Customization
 
-T3 Code executes inside Chromium/Electron and disallows external `<script>` injection inside custom themes. Each scene from `ascii-magic-art` is therefore rendered offline onto a `3840x2160` `@napi-rs/canvas` surface (`scripts/build-themes.mjs`) and packed into an infinite-looping VP8L Animated WebP exposed via `var(--theme-background-image)`.
+T3 Code executes inside Chromium/Electron and disallows external `<script>` injection inside custom themes. Each scene from `ascii-magic-art` is therefore rendered offline onto a `1920x1080` `@napi-rs/canvas` surface (`scripts/build-themes.mjs`) and packed into an infinite-looping VP8L Animated WebP exposed via `var(--theme-background-image)`.
 
-- [`src/themes.config.mjs`](src/themes.config.mjs) defines the render parameters (`width`, `height`, `fps`, `frameCount`, `webpMode`, `nearLossless`), generates the 61 `oklch(...)` color roles (`buildFableColors`), and configures per-theme blur and scrim opacities (`chatBlurPx`, `chatVeilEdge`, `chatVeilCenterOverlay`, `settingsVeil`, `headerVeil`, `panelVeil`).
-- [`src/theme-css.mjs`](src/theme-css.mjs) builds the scoped `.dark` stylesheet using T3 Code's documented `data-slot` / `data-workspace-area` selectors and native `--glass-*` tokens.
-- [`scripts/build-themes.mjs`](scripts/build-themes.mjs) renders frames with `ascii-magic-art/runtime/canvas.js`, encodes Animated WebPs with `img2webp` (applying automatic near-lossless / mixed size fallbacks if needed to stay below 16 MB), verifies canvas size and loop integrity with `webpmux`, and outputs `<id>.webp` + `<id>.json` into `themes/`.
+- [`src/themes.config.mjs`](src/themes.config.mjs) defines the render parameters (`width`, `height`, `fps`, `frameCount`, `webpMode`, `nearLossless`), generates the 61 `oklch(...)` color roles (`buildFableColors`), and configures per-theme zero-blur scrim opacities (`chatVeilEdge`, `chatVeilCenter`, `settingsVeil`, `headerVeil`, `panelVeil`, `modalVeil`).
+- [`src/theme-css.mjs`](src/theme-css.mjs) builds the scoped `.dark` stylesheet using T3 Code's documented `data-slot` / `data-workspace-area` selectors and native `--glass-*` tokens with zero `filter: blur()` and zero live `backdrop-filter: blur()`.
+- [`scripts/build-themes.mjs`](scripts/build-themes.mjs) renders frames with `ascii-magic-art/runtime/canvas.js`, encodes Animated WebPs with `img2webp` (applying automatic near-lossless / mixed size fallbacks if needed to stay under 8 MB / 16 MB), validates performance guardrails in CSS, verifies canvas size and loop integrity with `webpmux`, and outputs `<id>.webp` + `<id>.json` into `themes/`.
 
 ### Rebuilding & Customizing Locally
 
@@ -128,18 +128,18 @@ Full WebP rebuilding requires **Node.js (>= 18)** and `img2webp` + `webpmux` (fr
 # Install devDependencies (@napi-rs/canvas, ascii-magic-art)
 npm install
 
-# Regenerate only .json files (colors + CSS) while keeping existing 4K WebPs intact
+# Regenerate only .json files (colors + CSS) while keeping existing WebPs intact
 npm run build:json
 node scripts/install-t3.mjs
 
-# Rebuild a single theme's 4K WebP + JSON (useful after tuning width/height/fps in src/themes.config.mjs)
+# Rebuild a single theme's 1080p WebP + JSON (useful after tuning width/height/fps in src/themes.config.mjs)
 node scripts/build-themes.mjs --only=switchback-dusk-drive
 
-# Full rebuild of all 8 4K Animated WebPs + JSONs + install
+# Full rebuild of all 8 Animated WebPs + JSONs + install
 npm run build
 node scripts/install-t3.mjs
 
-# Fast single-frame 4K PNG smoke test of 4 representative themes into .tmp/samples/
+# Fast single-frame PNG smoke test of 4 representative themes into .tmp/samples/
 npm run build:sample
 ```
 
@@ -149,16 +149,16 @@ npm run build:sample
 azi-t3-themes/
 ├── assets/
 │   └── icon.svg              # Repository badge icon
-├── screenshots/              # Prepared folder for hero.png and <theme-id>.png previews
+├── screenshots/              # Full-window PNG previews for all 8 themes
 ├── scripts/
-│   ├── build-themes.mjs      # Offline 4K canvas renderer + img2webp/webpmux pipeline
+│   ├── build-themes.mjs      # Offline 1080p canvas renderer + img2webp/webpmux pipeline
 │   └── install-t3.mjs        # Zero-dependency installer into ~/.t3/userdata/themes
 ├── src/
-│   ├── theme-css.mjs         # Fable-inspired T3 Code CSS + full-viewport blur/veil builder
+│   ├── theme-css.mjs         # Fable-inspired T3 Code CSS + zero-blur scrim builder
 │   └── themes.config.mjs     # 8 theme presets, 61-role OKLCH generator, render configs
 ├── themes/
 │   ├── <theme-id>.json       # Ready-to-use T3 Code theme definitions (8 files)
-│   └── <theme-id>.webp       # Pre-built 4K (3840x2160) Animated WebP loops (8 files)
+│   └── <theme-id>.webp       # Pre-built 1080p (1920x1080) Animated WebP loops (8 files)
 ├── LICENSE                   # MIT License
 ├── package.json
 └── README.md
