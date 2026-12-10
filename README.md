@@ -1,4 +1,4 @@
-<img src="assets/icon.svg" width="64" height="64" alt="azi-t3-themes icon">
+<img src="assets/icon.png" width="64" height="64" alt="azi-t3-themes icon">
 
 # azi-t3-themes
 
@@ -148,7 +148,7 @@ npm run build:sample
 ```text
 azi-t3-themes/
 ├── assets/
-│   └── icon.svg              # Repository badge icon
+│   └── icon.png              # Repository badge icon
 ├── screenshots/              # Full-window PNG previews for all 8 themes
 ├── scripts/
 │   ├── build-themes.mjs      # Offline 1080p canvas renderer + img2webp/webpmux pipeline
