@@ -1,0 +1,17 @@
+{
+  "name": "azi-t3-themes",
+  "version": "1.0.0",
+  "description": "Custom T3 Code themes powered by animated ASCII Magic pieces.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-themes.mjs",
+    "build:json": "node scripts/build-themes.mjs --json-only",
+    "build:sample": "node scripts/build-themes.mjs --only=switchback-dusk-drive,train-at-dusk,black-hole,comet --frames-only",
+    "install:t3": "node scripts/install-t3.mjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "ascii-magic-art": "^1.1.0"
+  }
+}
